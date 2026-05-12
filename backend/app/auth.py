@@ -62,3 +62,4 @@ def require_admin_actor(actor: AuthActor = Depends(get_current_actor)) -> AuthAc
     return actor
 
 
+CASE WHEN INSTR(VAREAID, '-') > 0 THEN SUBSTR(VAREAID, INSTR(VAREAID, '-') + 1) ELSE VAREAID END

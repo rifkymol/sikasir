@@ -4,6 +4,7 @@ from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column
 from sqlalchemy.types import JSON
 
+# Represents a product in the inventory with details like name, price, stock, and category
 class Product(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     name: str = Field(index=True, min_length=1, max_length=100)
@@ -19,6 +20,7 @@ class Product(SQLModel, table=True):
 
     order_items: List["OrderItem"] = Relationship(back_populates="product")
 
+# Represents a transaction/sale record with payment details and related order items
 class Transaction(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     transaction_code: str = Field(unique=True, index=True, max_length=30)
@@ -32,6 +34,7 @@ class Transaction(SQLModel, table=True):
 
     order_items: List["OrderItem"] = Relationship(back_populates="transaction")
 
+# Represents an individual item within a transaction linking products and transactions
 class OrderItem(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     quantity: int = Field(ge=0)
@@ -45,6 +48,7 @@ class OrderItem(SQLModel, table=True):
     transaction: Optional[Transaction] = Relationship(back_populates="order_items")
 
 
+# Tracks audit logs for database resets including who performed the reset and what was deleted
 class ResetLog(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     performed_by: str = Field(max_length=100, index=True)
